@@ -1,7 +1,7 @@
 "use client";
 
 import { SignInButton, SignUpButton, UserButton, useUser } from "@clerk/nextjs";
-import { DumbbellIcon, ZapIcon, SettingsIcon, LayoutListIcon } from "lucide-react";
+import { DumbbellIcon, ZapIcon, SettingsIcon} from "lucide-react";
 import Link from "next/link";
 import { Button } from "./ui/button";
 
