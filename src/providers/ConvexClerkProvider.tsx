@@ -1,3 +1,5 @@
+// src/providers/ConvexClerkProvider.tsx
+
 "use client";
 
 import { ClerkProvider, useAuth } from "@clerk/nextjs";
@@ -8,7 +10,17 @@ const convex = new ConvexReactClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
 function ConvexClerkProvider({ children }: { children: React.ReactNode }) {
   return (
-    <ClerkProvider publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY!}>
+    <ClerkProvider
+        publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY!}
+        // 🚨 CRITICAL FIXES FOR ROUTING 🚨
+        signInUrl="/sign-in"
+        signUpUrl="/sign-up"
+        // ---------------------------------
+        // Keep your existing appearance styling:
+        appearance={{
+            // ... (Your existing appearance code here) ...
+        }}
+    >
       <ConvexProviderWithClerk client={convex} useAuth={useAuth}>
         {children}
       </ConvexProviderWithClerk>

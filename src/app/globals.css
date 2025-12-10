@@ -108,6 +108,14 @@
   --sidebar-accent-foreground: var(--soft-brown);
   --sidebar-border: #e6d8d2;
   --sidebar-ring: var(--soft-rose);
+
+  /* NEW: Base Font Size Variable for AccessibilityProvider (Default size) */
+  --app-base-font-size: 24px;
+}
+
+/* NEW: Apply the custom property globally to scale the entire application */
+html {
+  font-size: var(--app-base-font-size);
 }
 
 /* === DARK MODE (optional soft beige tone) === */
@@ -195,5 +203,65 @@ button:hover, .btn:hover {
 }
 .animate-gentle-float {
   animation: gentle-float 4s ease-in-out infinite;
+}
+
+/* --- NEW: HIGH CONTRAST ACCESSIBILITY STYLES --- */
+/* The Provider adds 'high-contrast-theme' to the <body> tag */
+
+.high-contrast-theme {
+  /* General Background/Text Colors - Force Black/Yellow */
+  background-color: black !important;
+  color: yellow !important;
+
+  /* Overrides custom CSS variables to ensure high contrast */
+  --background: black !important;
+  --foreground: yellow !important;
+  --card: black !important;
+  --card-foreground: yellow !important;
+  --primary: yellow !important;
+  --primary-foreground: black !important;
+  --secondary: black !important;
+  --secondary-foreground: yellow !important;
+  --border: yellow !important;
+  --ring: yellow !important;
+}
+
+/* Ensure all elements within the body are also affected by the high contrast mode */
+.high-contrast-theme *,
+.high-contrast-theme *::before,
+.high-contrast-theme *::after {
+  border-color: yellow !important;
+  box-shadow: none !important;
+  color: yellow !important;
+  /* Set most backgrounds to transparent to show the black body background */
+  background-color: transparent !important;
+}
+
+/* Override specific container and interactive element backgrounds back to black/yellow */
+/* This style block applies to card backgrounds and shadows. */
+.high-contrast-theme .card,
+.high-contrast-theme .card-bg,
+.high-contrast-theme .shadow-sm,
+.high-contrast-theme .shadow-2xl {
+  background-color: black !important;
+  border: 3px solid yellow !important;
+}
+
+/* Buttons and interactive elements need specific black backgrounds and yellow text/borders */
+.high-contrast-theme button,
+.high-contrast-theme .btn,
+.high-contrast-theme [role="button"],
+.high-contrast-theme a {
+  background-color: black !important;
+  color: yellow !important;
+  border: 3px solid yellow !important;
+  box-shadow: none !important;
+}
+
+/* Large Target size definition (used on settings page buttons) */
+.large-target {
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
 }
 

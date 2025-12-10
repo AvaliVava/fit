@@ -1,7 +1,7 @@
 "use client";
 
 import { SignInButton, SignUpButton, UserButton, useUser } from "@clerk/nextjs";
-import { DumbbellIcon, HomeIcon, UserIcon, ZapIcon } from "lucide-react";
+import { DumbbellIcon, ZapIcon, SettingsIcon, LayoutListIcon } from "lucide-react";
 import Link from "next/link";
 import { Button } from "./ui/button";
 
@@ -11,8 +11,8 @@ const Navbar = () => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/60 backdrop-blur-md border-b border-border py-3">
       <div className="container mx-auto flex items-center justify-between">
-        {/* LOGO */}
-        <Link href="/" className="flex items-center gap-2">
+        {/* LOGO - Always links to the main landing page */}
+        <Link href="/generate-program" className="flex items-center gap-2">
           <div className="p-1 bg-primary/10 rounded">
             <ZapIcon className="w-4 h-4 text-primary" />
           </div>
@@ -25,40 +25,34 @@ const Navbar = () => {
         <nav className="flex items-center gap-5">
           {isSignedIn ? (
             <>
-              <Link
-                href="/"
-                className="flex items-center gap-1.5 text-sm hover:text-primary transition-colors"
-              >
-                <HomeIcon size={16} />
-                <span>Home</span>
-              </Link>
-
+              {/* --- LOGGED IN NAVIGATION LINKS --- */}
+              
               <Link
                 href="/generate-program"
                 className="flex items-center gap-1.5 text-sm hover:text-primary transition-colors"
               >
                 <DumbbellIcon size={16} />
-                <span>Generate</span>
+                <span>Home</span>
               </Link>
 
+              
+                
               <Link
-                href="/profile"
+                href="/settings"
                 className="flex items-center gap-1.5 text-sm hover:text-primary transition-colors"
               >
-                <UserIcon size={16} />
-                <span>Profile</span>
+                <SettingsIcon size={16} />
+                <span>Settings</span>
               </Link>
-              <Button
-                asChild
-                variant="outline"
-                className="ml-2 border-primary/50 text-primary hover:text-white hover:bg-primary/10"
-              >
-                <Link href="/generate-program">Progress</Link>
-              </Button>
-              <UserButton />
+              
+              {/* USER PROFILE - FIX: Ensure sign out redirects correctly */}
+              <UserButton afterSignOutUrl="/generate-program" />
             </>
           ) : (
             <>
+              {/* --- LOGGED OUT BUTTONS (ON /generate-program PAGE) --- */}
+              {/* FIX: Removed conflicting props (mode, after...Url) to fix TypeScript error. 
+                       Redirects are now handled by .env and the Clerk component pages. */}
               <SignInButton>
                 <Button
                   variant={"outline"}
@@ -80,4 +74,5 @@ const Navbar = () => {
     </header>
   );
 };
+
 export default Navbar;
