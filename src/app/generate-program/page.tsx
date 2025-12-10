@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { vapi } from "@/lib/vapi";
 import { useUser } from "@clerk/nextjs";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const GenerateProgramPage = () => {
@@ -15,7 +14,7 @@ const GenerateProgramPage = () => {
   const [callEnded, setCallEnded] = useState(false);
 
   const { user } = useUser();
-  const router = useRouter();
+ 
 
   const messageContainerRef = useRef<HTMLDivElement>(null);
 
